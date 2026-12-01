@@ -48,7 +48,7 @@ function ucitaj() {
   const sljedeci = () => {
     if (n >= M.mj.length) { $('ucitavanje') && $('ucitavanje').remove(); pocni(); return; }
     const sc = document.createElement('script');
-    sc.src = 'podaci/d_' + M.mj[n] + '.js';
+    sc.src = 'podaci/d_' + M.mj[n] + '.js' + (M.v ? '?v=' + M.v : '');  // verzija u adresi: keš se obnavlja kad se podaci promijene
     sc.onload = () => { n++; $('traka').style.width = (100 * n / M.mj.length) + '%'; sljedeci(); };
     sc.onerror = () => { $('app').innerHTML = '<p class="prazno">Nije moguće učitati podatke (' + esc(sc.src) + '). Provjerite da je folder „podaci“ pored fajla index.html.</p>'; };
     document.body.appendChild(sc);
@@ -65,8 +65,8 @@ function ruta() {
 function idi(s, p) { location.hash = '#/' + s + (p && String(p) ? '?' + p : ''); }
 function zamijeni(s, p) { history.replaceState(null, '', '#/' + s + (p && String(p) ? '?' + p : '')); }
 function pocni() {
-  $('period').textContent = M.period;
-  $('podnozje').innerHTML = 'Stanje podataka: ' + esc(M.stanje) + ' Pravni osnov označava odredbe koje se odnose na vrstu kršenja; to nije sudski ni regulatorni nalaz. Dokazi su kratki citati (do 12 riječi) radi prepoznavanja mjesta u članku, a cijeli članci su dostupni na izvornim adresama.';
+  $('period').textContent = M.period + ' Datum analize: ' + M.stanje;
+  $('podnozje').innerHTML = 'Analizirani period: ' + esc(M.period) + ' Datum analize: ' + esc(M.stanje) + ' Pravni osnov označava odredbe koje se odnose na vrstu kršenja; to nije sudski ni regulatorni nalaz. Dokazi su kratki citati (do 12 riječi) radi prepoznavanja mjesta u članku, a cijeli članci su dostupni na izvornim adresama.';
   window.addEventListener('hashchange', prikazi);
   prikazi();
 }
@@ -82,8 +82,9 @@ function prikazi() {
 /* ---------- početna ---------- */
 function pocetna() {
   const n = M.n_korpus;
-  let h = `<h1>Kršenja novinarske etike u svim člancima Informera za jednu godinu</h1>
+  let h = `<h1>Kršenja novinarske etike u svim člancima Informera za 14 mjeseci</h1>
   <p class="lead">Analiziran je svaki od ${br(n)} članaka objavljenih na portalu Informer.rs od ${esc(M.period)} Katalog sadrži svako srednje i ozbiljno kršenje, sa šifrom, kratkim dokazom, objašnjenjem, metom i pravnim osnovom.</p>
+  <p class="mut sm" style="margin:6px 0 0"><b>Analizirani period:</b> ${esc(M.period)} &nbsp; <b>Datum analize:</b> ${esc(M.stanje)}</p>
   <section class="tiles">
     <div class="tile"><div class="v">${br(n)}</div><div class="l">članaka analizirano</div></div>
     <a class="tile" href="#/katalog"><div class="v">${pct(M.n_cl, n)}</div><div class="l">${br(M.n_cl)} članaka sa srednjim ili ozbiljnim kršenjem</div></a>
@@ -102,7 +103,7 @@ function pocetna() {
   h += legenda() + `</div>`;
   // mjeseci
   const maxM = Math.max(...M.mj.map((m, i) => M.mj_f[i] / (M.mj_n[i] || 1)));
-  h += `<div class="panel"><h3>Udio članaka sa kršenjem, po mjesecu</h3><div class="pod">Oktobar 2025. i oktobar 2026. su djelimični mjeseci.</div><div class="vb">`;
+  h += `<div class="panel"><h3>Udio članaka sa kršenjem, po mjesecu</h3><div class="pod">Avgust 2025. (od 25. 8.) i oktobar 2026. (do 25. 10.) su djelimični mjeseci.</div><div class="vb">`;
   M.mj.forEach((m, i) => {
     const d = M.mj_n[i] || 1, v3 = 150 * (M.mj_3[i] / d) / maxM, v2 = 150 * ((M.mj_f[i] - M.mj_3[i]) / d) / maxM;
     h += `<a href="#/katalog?mj=${m}" title="${mjDugo(m)}: ${br(M.mj_f[i])} od ${br(M.mj_n[i])} članaka"><span class="pc">${pct(M.mj_f[i], d, 0)}</span><span class="stub"><i class="b3" style="height:${v3}px;display:block"></i><i class="b2" style="height:${v2}px;display:block"></i></span><span class="lbl">${mjKratko(m)}</span></a>`;
@@ -363,6 +364,14 @@ function metodologija() {
   <p>Katalog prikazuje samo kršenja težine 2 i 3. Blaga kršenja (težina 1) se u katalogu ne navode.</p>
   <h2>Provjera nalaza</h2>
   <p>Ozbiljni i osjetljivi nalazi prošli su drugu, nezavisnu provjeru, u kojoj je svaki nalaz potvrđen, izmijenjen ili odbačen; propušteni nalazi su dodati. Za rubrike Društvo, Magazin, Sport, Exatlon i TV, gdje je kršenja znatno manje, primijenjen je skraćeni postupak sa drugim krugom provjere za sumnjive članke. Na kontrolnom skupu ocjena članka se sa punim postupkom slaže umjereno (kapa oko 0,73), a razlike su najčešće između ocjene 0 i 1.</p>
+  <h2>Upotreba vještačke inteligencije</h2>
+  <p>Analiza je urađena uz pomoć vještačke inteligencije (AI). Kodnu shemu, pravila ocjenjivanja, uputstvo i mapiranje pravnog osnova odredio je autor istraživanja, a članke su po tim pravilima kodirali jezički modeli:</p>
+  <ul>
+    <li>Politika, Hronika, Planeta, Džet-set i Zabava: veliki jezički model je kodirao svaki članak, a drugi, nezavisni prolaz istog tipa modela provjerio je ozbiljne i osjetljive nalaze.</li>
+    <li>Društvo, Magazin, Sport, Exatlon i TV (i Planeta, Džet-set i Zabava u periodu od 25. 8. do 24. 9. 2025.): članke je prvo ocijenio manji model pokrenut na lokalnom računaru, a sumnjivi članci su prošli drugi krug provjere velikim jezičkim modelom.</li>
+    <li>Svaki rezultat je prošao automatske kontrole: ispravan format, doslovan dokaz iz članka, zaštita privatnih lica i maloljetnika.</li>
+  </ul>
+  <p>Jezički modeli mogu pogriješiti, pa pojedinačne ocjene treba čitati kao procjenu, a ne kao konačan sud. Svaki slučaj ima link na originalni članak, da se nalaz može provjeriti.</p>
   <h2>Glavni rezultati</h2>
   <p>Srednje ili ozbiljno kršenje ima ${br(M.n_cl)} članaka (${pA}), a ozbiljno ${br(M.n_cl3)} (${p3}). Ukupno je zabilježeno ${br(M.n_s)} pojedinačnih kršenja težine 2 ili 3.</p>
   <h2>Pravni osnov</h2>
@@ -377,6 +386,8 @@ function metodologija() {
   <h2>Ograničenja</h2>
   <ul>
     <li>Ocjena kršenja uključuje procjenu; pojedinačni slučajevi mogu sadržati greške, iako je ukupna slika stabilna.</li>
+    <li>Period od 25. 9. do 24. 10. 2025. dodat je naknadno (28. 11. 2026.), istim postupkom kao ostatak.</li>
+    <li>Period od 25. 8. do 24. 9. 2025. dodat je 30. 11. 2026. Planeta, Džet-set i Zabava su u tom mjesecu ocijenjeni skraćenim postupkom, pa su udjeli srednjih i ozbiljnih kršenja za te rubrike vjerovatno malo potcijenjeni (2 do 4 procentna poena).</li>
     <li>Šifre V78, V79 i V80 (transfobija, trivijalizacija nasilja, romantizacija seksualnog kontakta sa maloljetnikom) uvedene su tokom analize i primijenjene na rubrike Društvo, Magazin, Sport, Exatlon i TV. U ostalim rubrikama takvi slučajevi su označeni srodnim šiframa.</li>
     <li>Imena meta su spojena kada se ista osoba javlja u više oblika (na primjer samo prezime i puno ime). Manja odstupanja u spajanju su moguća.</li>
   </ul></div>`;
