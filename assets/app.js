@@ -82,7 +82,7 @@ function prikazi() {
 /* ---------- početna ---------- */
 function pocetna() {
   const n = M.n_korpus;
-  let h = `<h1>Kršenja novinarske etike u svim člancima Informera za 14 mjeseci</h1>
+  let h = `<h1>Kršenja novinarske etike u svim člancima Informera za 15 mjeseci</h1>
   <p class="lead">Analiziran je svaki od ${br(n)} članaka objavljenih na portalu Informer.rs od ${esc(M.period)} Katalog sadrži svako srednje i ozbiljno kršenje, sa šifrom, kratkim dokazom, objašnjenjem, metom i pravnim osnovom.</p>
   <p class="mut sm" style="margin:6px 0 0"><b>Analizirani period:</b> ${esc(M.period)} &nbsp; <b>Datum analize:</b> ${esc(M.stanje)}</p>
   <section class="tiles">
@@ -103,7 +103,7 @@ function pocetna() {
   h += legenda() + `</div>`;
   // mjeseci
   const maxM = Math.max(...M.mj.map((m, i) => M.mj_f[i] / (M.mj_n[i] || 1)));
-  h += `<div class="panel"><h3>Udio članaka sa kršenjem, po mjesecu</h3><div class="pod">Avgust 2025. (od 25. 8.) i oktobar 2026. (do 25. 10.) su djelimični mjeseci.</div><div class="vb">`;
+  h += `<div class="panel"><h3>Udio članaka sa kršenjem, po mjesecu</h3><div class="pod">Jul 2025. (od 25. 7.) i oktobar 2026. (do 25. 10.) su djelimični mjeseci.</div><div class="vb">`;
   M.mj.forEach((m, i) => {
     const d = M.mj_n[i] || 1, v3 = 150 * (M.mj_3[i] / d) / maxM, v2 = 150 * ((M.mj_f[i] - M.mj_3[i]) / d) / maxM;
     h += `<a href="#/katalog?mj=${m}" title="${mjDugo(m)}: ${br(M.mj_f[i])} od ${br(M.mj_n[i])} članaka"><span class="pc">${pct(M.mj_f[i], d, 0)}</span><span class="stub"><i class="b3" style="height:${v3}px;display:block"></i><i class="b2" style="height:${v2}px;display:block"></i></span><span class="lbl">${mjKratko(m)}</span></a>`;
@@ -368,7 +368,7 @@ function metodologija() {
   <p>Analiza je urađena uz pomoć vještačke inteligencije (AI). Kodnu shemu, pravila ocjenjivanja, uputstvo i mapiranje pravnog osnova odredio je autor istraživanja, a članke su po tim pravilima kodirali jezički modeli:</p>
   <ul>
     <li>Politika, Hronika, Planeta, Džet-set i Zabava: veliki jezički model je kodirao svaki članak, a drugi, nezavisni prolaz istog tipa modela provjerio je ozbiljne i osjetljive nalaze.</li>
-    <li>Društvo, Magazin, Sport, Exatlon i TV (i Planeta, Džet-set i Zabava u periodu od 25. 8. do 24. 9. 2025.): članke je prvo ocijenio manji model pokrenut na lokalnom računaru, a sumnjivi članci su prošli drugi krug provjere velikim jezičkim modelom.</li>
+    <li>Društvo, Magazin, Sport, Exatlon i TV (i Planeta, Džet-set i Zabava u periodu od 25. 7. do 24. 9. 2025.): članke je prvo ocijenio manji model pokrenut na lokalnom računaru, a sumnjivi članci su prošli drugi krug provjere velikim jezičkim modelom.</li>
     <li>Svaki rezultat je prošao automatske kontrole: ispravan format, doslovan dokaz iz članka, zaštita privatnih lica i maloljetnika.</li>
   </ul>
   <p>Jezički modeli mogu pogriješiti, pa pojedinačne ocjene treba čitati kao procjenu, a ne kao konačan sud. Svaki slučaj ima link na originalni članak, da se nalaz može provjeriti.</p>
@@ -387,7 +387,7 @@ function metodologija() {
   <ul>
     <li>Ocjena kršenja uključuje procjenu; pojedinačni slučajevi mogu sadržati greške, iako je ukupna slika stabilna.</li>
     <li>Period od 25. 9. do 24. 10. 2025. dodat je naknadno (28. 11. 2026.), istim postupkom kao ostatak.</li>
-    <li>Period od 25. 8. do 24. 9. 2025. dodat je 30. 11. 2026. Planeta, Džet-set i Zabava su u tom mjesecu ocijenjeni skraćenim postupkom, pa su udjeli srednjih i ozbiljnih kršenja za te rubrike vjerovatno malo potcijenjeni (2 do 4 procentna poena).</li>
+    <li>Periodi od 25. 8. do 24. 9. 2025. (dodat 30. 11. 2026.) i od 25. 7. do 24. 8. 2025. (dodat 1. 12. 2026.) kodirani su istim postupkom. Planeta, Džet-set i Zabava su u ta dva mjeseca ocijenjeni skraćenim postupkom, pa su udjeli srednjih i ozbiljnih kršenja za te rubrike vjerovatno malo potcijenjeni (2 do 4 procentna poena).</li>
     <li>Šifre V78, V79 i V80 (transfobija, trivijalizacija nasilja, romantizacija seksualnog kontakta sa maloljetnikom) uvedene su tokom analize i primijenjene na rubrike Društvo, Magazin, Sport, Exatlon i TV. U ostalim rubrikama takvi slučajevi su označeni srodnim šiframa.</li>
     <li>Imena meta su spojena kada se ista osoba javlja u više oblika (na primjer samo prezime i puno ime). Manja odstupanja u spajanju su moguća.</li>
   </ul></div>`;
