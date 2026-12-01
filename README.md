@@ -8,4 +8,8 @@ Katalog kršenja novinarske etike i zakona u člancima portala Informer.rs objav
 
 Kako otvoriti: preuzeti repozitorijum i otvoriti `index.html` u pregledaču (Chrome, Edge ili Firefox). Folder `podaci` mora ostati pored fajla `index.html`.
 
-Objavljena verzija: https://www.vladimircicovic.com/informer/
+Objavljena verzija (https://www.vladimircicovic.com/informer/) trenutno ne radi zbog troškova održavanja. Katalog se može otvoriti lokalno iz ovog repozitorijuma, kako je opisano gore.
+
+## Podrška
+
+Ako želite da podržite ovaj rad i blog, možete donirati putem PayPal-a: https://www.paypal.com/paypalme/vcicovic
