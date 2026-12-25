@@ -1,5 +1,5 @@
 Informer.rs: katalog kršenja novinarske etike
-Analizirani period: 25. 6. 2025. do 25. 10. 2026.
+Analizirani period: 25. 5. 2025. do 25. 10. 2026.
 Datum analize: 25. 12. 2026.
 
 Kako otvoriti: dvoklik na index.html (Chrome, Edge ili Firefox).
